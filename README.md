@@ -12,7 +12,7 @@ Semua file berada di folder `blackjack/`.
 | Muhammad Rahman Firdaus | hand.py | fitur-hand |
 | Yoel Mulia Hutahayan | player.py | fitur-player |
 | Rahmat Fadillah | dealer.py | fitur-dealer |
-| Dimas Adji Ryansyah | game.py, main.py | fitur-game |
+| Dimas Adji Ryansyah1 | game.py, main.py | fitur-game |
 
 ## Kesepakatan Class
 
