@@ -8,11 +8,11 @@ Semua file berada di folder `blackjack/`.
 
 | Anggota | File | Branch |
 |---|---|---|
-| Anggota 1 | card.py, deck.py | fitur-card-deck |
-| Anggota 2 | hand.py | fitur-hand |
-| Anggota 3 | player.py | fitur-player |
-| Anggota 4 | dealer.py | fitur-dealer |
-| Anggota 5 | game.py, main.py | fitur-game |
+| Muhammad Aliy Ar Ridho | card.py, deck.py | fitur-card-deck |
+| Muhammad Rahman Firdaus | hand.py | fitur-hand |
+| Yoel Mulia Hutahayan | player.py | fitur-player |
+| Rahmat Fadillah | dealer.py | fitur-dealer |
+| Dimas Adji Ryansyah | game.py, main.py | fitur-game |
 
 ## Kesepakatan Class
 
