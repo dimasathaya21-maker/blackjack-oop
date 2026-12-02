@@ -10,3 +10,4 @@ def decide(bandar):
         return "hit"
     else:
         return "stand"
+    
