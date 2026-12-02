@@ -19,6 +19,7 @@ def minta_taruhan(pemain):
         except ValueError:
             print("Taruhan harus berupa angka bulat!")
 
+
 def bagi_kartu_awal(dek, pemain, bandar):
     dek.clear()
     dek.extend(deck.reset())
@@ -110,3 +111,5 @@ def play(player_name):
         print("\nSaldo habis, permainan selesai!")
     else:
         print(f"\nTerima kasih sudah bermain! Saldo akhir : Rp {pemain['balance']:,}")
+
+print("Nama Komputer\t: ", platform.node())
