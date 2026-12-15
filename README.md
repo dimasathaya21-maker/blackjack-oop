@@ -74,3 +74,33 @@ python main.py
 3. Commit kecil dan sering, dengan pesan yang jelas, dari akun GitHub sendiri.
 4. Push, lalu buat Pull Request. Tulis `Closes #nomor-issue` di deskripsi PR.
 5. Jangan mengedit file milik anggota lain.
+
+## Versi Web (Django)
+
+Selain versi terminal (`python main.py`), game ini punya versi web dengan Django.
+
+### Cara menjalankan
+```
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+Buka http://127.0.0.1:8000/ di browser. Untuk melihat riwayat ronde, buat akun admin dengan `python manage.py createsuperuser`, lalu buka `/admin/`.
+
+### Halaman
+| Alamat | Fungsi |
+|---|---|
+| `/` | Form nama pemain |
+| `/taruhan/` | Form taruhan, lalu bagi kartu |
+| `/main/` | Tampilan kartu dan tombol Hit/Stand |
+| `/aksi/hit/`, `/aksi/stand/` | Proses pilihan pemain |
+| `/admin/` | Riwayat ronde |
+
+### Struktur
+- `card.py`, `deck.py`, `hand.py`, `player.py`, `dealer.py`: modul game (dipakai ulang)
+- `blackjack/logika.py`: pengganti `game.py` untuk web
+- `blackjack/models.py`: model Pemain dan RiwayatRonde
+- `blackjack/views_awal.py`, `blackjack/views_aksi.py`: view
+- `blackjack/templates/blackjack/`: template Bootstrap
