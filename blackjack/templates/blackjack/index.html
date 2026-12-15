@@ -1,0 +1,20 @@
+{% extends "blackjack/base.html" %}
+{% block konten %}
+<div class="container py-3">
+  <div class="card shadow-sm kotak-form mx-auto">
+    <div class="card-body">
+      <h1 class="h3">Selamat datang</h1>
+      <p class="lead">Masukkan nama untuk mulai bermain.</p>
+      {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+      {% endif %}
+      <form method="post">
+        {% csrf_token %}
+        <input type="text" name="nama" class="form-control mb-3"
+               placeholder="Nama pemain" maxlength="50" required>
+        <button type="submit" class="btn btn-primary">Mulai</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
