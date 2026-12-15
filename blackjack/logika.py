@@ -1,7 +1,3 @@
-# Logika permainan untuk versi web.
-# Fungsi di sini mengambil alih tugas game.py, tapi tanpa input() dan print().
-# Keadaan permainan disimpan di session (request.session["g"]) karena web
-# tidak mengingat apa-apa antar klik.
 import card
 import dealer
 import deck
@@ -17,7 +13,7 @@ def ambil_state(request):
 
 def simpan_state(request, g):
     request.session["g"] = g
-    request.session.modified = True  # wajib, kalau lupa perubahan tidak tersimpan
+    request.session.modified = True
 
 
 def mulai_state(pemain_db):
@@ -26,7 +22,7 @@ def mulai_state(pemain_db):
         "bandar": dealer.buat_dealer(),
         "dek": deck.reset(),
         "pemain_id": pemain_db.id,
-        "tahap": "taruhan",  # taruhan -> main -> selesai
+        "tahap": "taruhan",
         "hasil": "",
         "pesan": "",
     }
@@ -54,8 +50,8 @@ def giliran_dealer(g):
 
 
 def tentukan_pemenang(pemain, bandar):
-    # Aturannya sama persis dengan tentukan_pemenang di game.py,
-    # tapi mengembalikan (hasil, pesan) alih-alih print().
+
+
     tangan_pemain = pemain["hand"]
     tangan_dealer = bandar["hand"]
 
@@ -84,13 +80,13 @@ def tentukan_pemenang(pemain, bandar):
 
 def selesaikan_ronde(g):
     pemain = g["pemain"]
-    taruhan = pemain["bet"]  # dicatat dulu, karena win/lose/push mengosongkan bet
+    taruhan = pemain["bet"]
     hasil, pesan = tentukan_pemenang(pemain, g["bandar"])
     g["tahap"] = "selesai"
     g["hasil"] = hasil
     g["pesan"] = pesan
 
-    # simpan ke database supaya muncul di /admin/
+
     pemain_db = Pemain.objects.get(id=g["pemain_id"])
     pemain_db.saldo = pemain["balance"]
     pemain_db.save()
@@ -107,7 +103,7 @@ def buat_context(g):
         kartu_dealer = [card.to_string(k) for k in bandar["hand"]]
         total_dealer = hand.get_value(bandar["hand"])
     else:
-        # kartu kedua dealer disembunyikan sampai ronde selesai
+
         kartu_dealer = [card.to_string(bandar["hand"][0]), "[tersembunyi]"]
         total_dealer = None
 
