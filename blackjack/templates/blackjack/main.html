@@ -1,0 +1,61 @@
+{% extends "blackjack/base.html" %}
+{% block konten %}
+<div class="container py-3">
+    <p>Pemain: <strong>{{ nama }}</strong> |
+        Saldo: <span class="badge bg-success">Rp {{ saldo }}</span> |
+        Taruhan: <span class="badge bg-secondary">Rp {{ taruhan }}</span></p>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header">Kartu Dealer
+                    {% if total_dealer %}(total : {{ total_dealer }}){% endif %}</div>
+                <div class="card-body">
+                    {% for k in kartu_dealer %}
+                    <span class="badge bg-dark kartu">{{ k }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header">Kartu {{ nama }} (total : {{ total_pemain }})</div>
+                <div class="card-body">
+                    {% for k in kartu_pemain %}
+                    <span class="badge bg-primary kartu">{{ k }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        {% if selesai %}
+        {% if hasil == "menang" %}
+        <div class="alert alert-success">{{ pesan }}</div>
+        {% elif hasil == "kalah" %}
+        <div class="alert alert-danger">{{ pesan }}</div>
+        {% else %}
+        <div class="alert alert-warning">{{ pesan }}</div>
+        {% endif %}
+
+        {% if saldo_habis %}
+        <p>Saldo habis, permainan selesai!</p>
+        <a class="btn btn-primary" href="{% url 'index' %}">Main dari awal</a>
+        {% else %}
+        <a class="btn btn-primary" href="{% url 'taruhan' %}">Main lagi</a>
+        <a class="btn btn-outline-secondary" href="{% url 'index' %}">Selesai</a>
+        {% endif %}
+        {% else %}
+        <form method="post" action="{% url 'hit' %}" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success">Hit</button>
+        </form>
+        <form method="post" action="{% url 'stand' %}" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Stand</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
